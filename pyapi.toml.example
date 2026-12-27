@@ -1,0 +1,36 @@
+# Example PyApiEvolve configuration.
+# Copy to pyapi.toml and pass with --config pyapi.toml (or set in scripts).
+
+[extract]
+# Directory names skipped during module discovery (case-insensitive).
+ignore_dirs = [
+  "tests", "test", "testing", "docs", "doc", "examples", "example",
+  "samples", "benchmarks", "benchmark", "scripts", "tools",
+  "vendor", "_vendor", "build", "dist", "site-packages", "node_modules",
+  "migrations", "htmlcov",
+]
+# Dunder methods kept as public members (``__init__`` is always folded into
+# the class constructor signature and never listed as a method).
+public_dunders = [
+  "__call__", "__enter__", "__exit__", "__aenter__", "__aexit__",
+  "__iter__", "__next__", "__aiter__", "__anext__", "__len__",
+  "__contains__", "__getitem__", "__setitem__", "__delitem__",
+  "__bool__", "__eq__", "__ne__", "__lt__", "__le__", "__gt__",
+  "__ge__", "__hash__", "__str__", "__repr__", "__add__", "__sub__", "__mul__",
+]
+# auto = libcst first, fallback to ast on parse failure; libcst / ast = strict.
+backend = "auto"
+
+[diff]
+rename_detection = true
+rename_threshold = 0.7
+# For 0.y.z projects: treat MINOR as the "breaking allowed" slot; breaking
+# changes in PATCH releases are still reported as violations.
+# Set false to enforce strict SemVer for 0.x as well.
+zero_major_as_minor = true
+
+[corpus]
+# PyPI JSON API base URL. The fetcher rewrites files.pythonhosted.org package
+# URLs to this mirror host so downloads work from networks that cannot reach
+# pypi.org directly. Use "https://pypi.org/pypi" if pypi.org is reachable.
+index_url = "https://pypi.tuna.tsinghua.edu.cn/pypi"
