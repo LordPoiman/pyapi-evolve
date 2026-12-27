@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-import tomllib
+try:  # Python 3.11+
+    import tomllib
+except ModuleNotFoundError:  # pragma: no cover - Python 3.10
+    import tomli as tomllib  # type: ignore[no-redef]
+
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any

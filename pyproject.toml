@@ -15,7 +15,6 @@ keywords = ["api", "semver", "breaking-changes", "libcst", "static-analysis", "o
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -27,6 +26,7 @@ dependencies = [
     "libcst>=1.4",
     "matplotlib>=3.8",
     "packaging>=23.0",
+    "tomli>=2.0; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
