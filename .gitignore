@@ -1,0 +1,26 @@
+# virtual environments / caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.tmp_*/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# downloaded corpus & generated working data
+data/
+snapshots/
+reports/
+pyapi.toml
+!examples/reports/
+!examples/reports/**
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
